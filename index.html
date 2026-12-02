@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPSC ASO CBT Portal - Odisha Geography Mock Test</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for CBT & Admin Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            user-select: none;
+        }
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Authentic TCS iON / CBT Palette Button Shapes */
+        .palette-not-visited {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            border-radius: 6px;
+        }
+        .palette-not-answered {
+            background-color: #ef4444;
+            border: 1px solid #dc2626;
+            color: #ffffff;
+            border-radius: 6px 6px 14px 14px;
+        }
+        .palette-answered {
+            background-color: #16a34a;
+            border: 1px solid #15803d;
+            color: #ffffff;
+            border-radius: 14px 14px 6px 6px;
+        }
+        .palette-marked {
+            background-color: #7c3aed;
+            border: 1px solid #6d28d9;
+            color: #ffffff;
+            border-radius: 9999px;
+        }
+        .palette-answered-marked {
+            background-color: #7c3aed;
+            border: 1px solid #6d28d9;
+            color: #ffffff;
+            border-radius: 9999px;
+            position: relative;
+        }
+        .palette-answered-marked::after {
+            content: '✓';
+            position: absolute;
+            bottom: -3px;
+            right: -3px;
+            background-color: #22c55e;
+            color: white;
+            font-size: 9px;
+            font-weight: bold;
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid white;
+        }
+        .palette-active {
+            outline: 3px solid #2563eb;
+            outline-offset: 2px;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== CUSTOM TOAST / NOTIFICATION BANNER ==================== -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ==================== CUSTOM MODAL DIALOG (Replaces alert/confirm) ==================== -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 transform transition-all">
+            <div class="p-5 border-b border-slate-100 flex items-center gap-3" id="modal-header">
+                <div id="modal-icon" class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-circle-info text-lg"></i>
+                </div>
+                <h3 id="modal-title" class="text-lg font-bold text-slate-900">Confirm Action</h3>
+            </div>
+            <div class="p-5">
+                <p id="modal-message" class="text-slate-600 text-sm leading-relaxed"></p>
+                <div id="modal-extra-content" class="mt-3"></div>
+            </div>
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2.5" id="modal-actions">
+                <button id="modal-cancel-btn" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-200/70 transition">Cancel</button>
+                <button id="modal-confirm-btn" class="px-5 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 shadow-sm transition">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 1: LOGIN & ADMIN CREDENTIAL PORTAL                                   -->
+    <!-- ========================================================================= -->
+    <section id="view-login" class="flex-1 flex flex-col justify-between">
+        <!-- Top Official Banner -->
+        <header class="bg-slate-900 text-white border-b border-slate-800 shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white font-extrabold shadow-inner">
+                        <i class="fa-solid fa-landmark text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">OPSC ASO Prep</span>
+                            <span class="text-xs text-slate-400 hidden sm:inline">• Official CBT Simulation Engine</span>
+                        </div>
+                        <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Odisha Geography Mock Assessment Portal</h1>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="switchAuthTab('candidate')" id="nav-tab-candidate" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm transition cursor-pointer">
+                        <i class="fa-solid fa-user-graduate mr-1.5"></i>Candidate Login
+                    </button>
+                    <button onclick="switchAuthTab('admin')" id="nav-tab-admin" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700 transition cursor-pointer">
+                        <i class="fa-solid fa-shield-halved mr-1.5"></i>Admin Panel
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Center Content -->
+        <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 my-auto">
+            
+            <!-- SUB-PANEL A: CANDIDATE LOGIN & PAYMENT INFO -->
+            <div id="panel-candidate-login" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                
+                <!-- Left Column: Paid Test & Access Instructions -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold mb-4">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Premium Paid Mock Test • Instant Score & Key Analysis
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
+                            OPSC ASO Practice Test: <span class="text-blue-600">Odisha Geography</span>
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                            Experience the real Computer-Based Test (CBT) interface before exam day. Designed strictly as per the latest OPSC Assistant Section Officer (ASO) pattern with negative marking and real-time palette navigation.
+                        </p>
+
+                        <!-- Exam Highlights Grid -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                                <div class="text-xs text-slate-500 font-medium">Questions</div>
+                                <div class="text-lg font-bold text-slate-900 mt-0.5">10 MCQs</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                                <div class="text-xs text-slate-500 font-medium">Duration</div>
+                                <div class="text-lg font-bold text-slate-900 mt-0.5">15 Mins</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/70">
+                                <div class="text-xs text-emerald-700 font-medium">Correct Mark</div>
+                                <div class="text-lg font-bold text-emerald-700 mt-0.5">+1.00</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200/70">
+                                <div class="text-xs text-rose-700 font-medium">Wrong Penalty</div>
+                                <div class="text-lg font-bold text-rose-700 mt-0.5">-0.25</div>
+                            </div>
+                        </div>
+
+                        <!-- Paid Enrollment & Credential Box -->
+                        <div class="rounded-2xl bg-gradient-to-br from-amber-50 via-orange-50/60 to-yellow-50 border border-amber-200/90 p-5">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+                                    <i class="fa-solid fa-indian-rupee-sign text-lg"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <h3 class="font-bold text-slate-900 text-base">How to Get Login Credentials?</h3>
+                                        <span id="display-test-fee" class="px-2.5 py-0.5 rounded-lg bg-amber-600 text-white text-xs font-bold shadow-xs">Nominal Fee: ₹29/-</span>
+                                    </div>
+                                    <p id="display-payment-note" class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+                                        This is an exclusive paid practice test. Pay the nominal fee via UPI ID <strong class="font-mono bg-white px-1.5 py-0.5 rounded border border-amber-200 text-slate-900">opscaso@upi</strong> and share the payment screenshot on WhatsApp (<strong class="text-slate-900">+91-9876543210</strong>) to receive your personal Username & Password.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Creator / Demo Quick Helper Collapsible -->
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <details class="group text-xs text-slate-500">
+                            <summary class="cursor-pointer font-semibold text-slate-600 hover:text-blue-600 flex items-center justify-between select-none py-1">
+                                <span><i class="fa-solid fa-key mr-1.5 text-blue-500"></i>Test Creator Setup & Demo Credentials (Click to expand)</span>
+                                <i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="mt-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-slate-600">
+                                <p>• <strong>Admin Panel Password:</strong> <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-bold text-slate-800">admin123</code> (Click "Admin Panel" at the top right to create/delete student logins & customize UPI payment details).</p>
+                                <p>• <strong>Sample Student Login 1:</strong> Username <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-bold text-slate-800">aso01</code> | Password <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-bold text-slate-800">pass123</code></p>
+                                <p>• <strong>Sample Student Login 2:</strong> Username <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-bold text-slate-800">aso02</code> | Password <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-bold text-slate-800">odisha2026</code></p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- Right Column: Candidate Sign-In Form -->
+                <div class="lg:col-span-5 bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8 flex flex-col justify-center">
+                    <div class="mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-id-card-clip text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Candidate Sign In</h3>
+                        <p class="text-sm text-slate-500 mt-1">Enter the credentials provided by the test administrator.</p>
+                    </div>
+
+                    <form id="candidate-login-form" onsubmit="handleCandidateLogin(event)" class="space-y-4">
+                        <div>
+                            <label for="login-username" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Candidate Username</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <input type="text" id="login-username" required autocomplete="off" placeholder="e.g., aso01"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                                <input type="password" id="login-password" required placeholder="Enter your password"
+                                    class="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                                <button type="button" onclick="togglePasswordVisibility('login-password', 'eye-icon-login')" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer">
+                                    <i id="eye-icon-login" class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="login-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
+                            <i class="fa-solid fa-circle-exclamation shrink-0"></i>
+                            <span id="login-error-text">Invalid username or password.</span>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition flex items-center justify-center gap-2 cursor-pointer mt-2">
+                            <span>Proceed to Instructions</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+
+                    <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <span><i class="fa-solid fa-globe text-emerald-500 mr-1"></i>Cross-Browser Ready</span>
+                        <span><i class="fa-solid fa-shield-check text-blue-500 mr-1"></i>Session Protected</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-PANEL B: ADMIN PANEL (Protected by Admin Password) -->
+            <div id="panel-admin-portal" class="hidden">
+                
+                <!-- Admin Gate (If not authenticated yet) -->
+                <div id="admin-auth-gate" class="max-w-md mx-auto bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-user-shield text-xl"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-900">Administrator Verification</h2>
+                    <p class="text-sm text-slate-500 mt-1 mb-5">Enter your master admin password to manage paid student credentials, payment info, and score reports.</p>
+                    
+                    <form onsubmit="handleAdminUnlock(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Master Password</label>
+                            <input type="password" id="admin-master-input" required placeholder="Default: admin123"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-slate-800 transition">
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition cursor-pointer">
+                            <i class="fa-solid fa-unlock-keyhole mr-1.5"></i>Unlock Admin Dashboard
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Admin Dashboard Content (Unlocked) -->
+                <div id="admin-dashboard-content" class="hidden space-y-6">
+                    <!-- Admin Header Bar -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-sliders text-blue-600"></i>
+                                Test Creator & Credential Manager
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Generate credentials after receiving payment from aspirants and monitor test attempts.</p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="lockAdminPanel()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+                                <i class="fa-solid fa-lock mr-1"></i>Lock Admin
+                            </button>
+                            <button onclick="switchAuthTab('candidate')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition cursor-pointer">
+                                <i class="fa-solid fa-arrow-left mr-1"></i>Back to Login
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Left: Create New Student Credential + Customize Payment Info -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <!-- Create Student Credential Card -->
+                            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                                <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+                                    <i class="fa-solid fa-user-plus text-emerald-600"></i>
+                                    Issue Paid Student Credential
+                                </h3>
+                                <p class="text-xs text-slate-500 mb-4">Create a new Username & Password for a paid aspirant.</p>
+
+                                <form onsubmit="handleAddStudent(event)" class="space-y-3.5">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Aspirant Full Name</label>
+                                        <input type="text" id="new-student-name" required placeholder="e.g., Subrat Mohanty"
+                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1">Username (ID)</label>
+                                            <div class="flex gap-1.5">
+                                                <input type="text" id="new-student-user" required placeholder="aso03"
+                                                    class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+                                            <div class="flex gap-1.5">
+                                                <input type="text" id="new-student-pass" required placeholder="pass789"
+                                                    class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between pt-1">
+                                        <button type="button" onclick="autoGenerateCredentials()" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer">
+                                            <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Generate ID & Pass
+                                        </button>
+                                        <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                                            <input type="checkbox" id="new-student-single-attempt" class="rounded text-blue-600">
+                                            <span>Allow multiple attempts</span>
+                                        </label>
+                                    </div>
+                                    <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-xs transition cursor-pointer">
+                                        <i class="fa-solid fa-plus mr-1.5"></i>Create & Activate Login
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Customize Payment & UPI Details -->
+                            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                                <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+                                    <i class="fa-solid fa-indian-rupee-sign text-amber-600"></i>
+                                    Payment Instructions Settings
+                                </h3>
+                                <p class="text-xs text-slate-500 mb-4">Update your fee badge and UPI/WhatsApp text displayed on the login page.</p>
+                                <div class="space-y-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Fee Badge Label</label>
+                                        <input type="text" id="admin-fee-input" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Payment & Contact Instructions</label>
+                                        <textarea id="admin-payment-input" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed"></textarea>
+                                    </div>
+                                    <button type="button" onclick="savePaymentSettings()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition cursor-pointer">
+                                        Save Payment Notice
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Active Credentials Table & Candidate Attempt History -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <!-- Registered Students List -->
+                            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+                                <div class="p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 class="text-base font-bold text-slate-900">Authorized Candidates (<span id="student-count-badge">0</span>)</h3>
+                                        <p class="text-xs text-slate-500">Click "Copy" to send credentials directly to the student on WhatsApp/Telegram.</p>
+                                    </div>
+                                </div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left border-collapse">
+                                        <thead>
+                                            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                                <th class="py-3 px-4">Candidate</th>
+                                                <th class="py-3 px-4">Username</th>
+                                                <th class="py-3 px-4">Password</th>
+                                                <th class="py-3 px-4">Status</th>
+                                                <th class="py-3 px-4 text-right">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="admin-students-tbody" class="divide-y divide-slate-100 text-sm">
+                                            <!-- Populated by JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Scoreboard / Attempt History -->
+                            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+                                <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                                    <div>
+                                        <h3 class="text-base font-bold text-slate-900">Candidate Test Results (<span id="attempts-count-badge">0</span>)</h3>
+                                        <p class="text-xs text-slate-500">Live record of completed tests and scores (out of 10.00).</p>
+                                    </div>
+                                    <button onclick="clearAttemptHistory()" class="text-xs font-semibold text-rose-600 hover:text-rose-800 cursor-pointer">
+                                        Clear Logs
+                                    </button>
+                                </div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left border-collapse">
+                                        <thead>
+                                            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                                <th class="py-3 px-4">Candidate</th>
+                                                <th class="py-3 px-4">Score</th>
+                                                <th class="py-3 px-4">Correct / Wrong</th>
+                                                <th class="py-3 px-4">Submitted At</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="admin-attempts-tbody" class="divide-y divide-slate-100 text-sm">
+                                            <!-- Populated by JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+            OPSC ASO Practice Test Engine • Compatible with Chrome, Firefox, Edge, Safari & Mobile Browsers
+        </footer>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 2: PRE-EXAM INSTRUCTIONS SCREEN (Authentic CBT Style)                -->
+    <!-- ========================================================================= -->
+    <section id="view-instructions" class="hidden flex-1 flex-col bg-white">
+        <header class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-3">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-xs font-bold">INSTRUCTIONS</span>
+                <h1 class="font-bold text-sm sm:text-base">OPSC ASO Practice Test - Odisha Geography</h1>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-xs text-slate-300 hidden sm:inline">Candidate: <strong id="instr-candidate-name" class="text-white"></strong></span>
+                <button onclick="logoutCandidate()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 cursor-pointer">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 overflow-y-auto">
+            <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 sm:p-5 mb-6 flex items-start gap-3.5">
+                <i class="fa-solid fa-circle-info text-blue-600 text-xl mt-0.5"></i>
+                <div>
+                    <h2 class="font-bold text-slate-900 text-base">Please read the instructions carefully before starting the test</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">Once you click "I am ready to begin", the 15-minute countdown timer will start immediately.</p>
+                </div>
+            </div>
+
+            <div class="space-y-5 text-sm text-slate-700 leading-relaxed">
+                <div>
+                    <h3 class="font-bold text-slate-900 text-base mb-2 border-b border-slate-200 pb-1.5">1. General Exam Structure & Marking Scheme</h3>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li>Total duration of this test is <strong>15 Minutes</strong>. The clock is set at the server/browser and will auto-submit your test when the timer reaches <code>00:00</code>.</li>
+                        <li>The test consists of <strong>10 Multiple Choice Questions (MCQs)</strong> on <strong>Odisha Geography</strong> curated for OPSC ASO Prelims/Mains GS standard.</li>
+                        <li>Each question has 4 options, out of which only <strong>one</strong> is correct.</li>
+                        <li><strong>Marking Scheme:</strong> <span class="text-emerald-700 font-bold">+1.00 mark</span> will be awarded for every correct answer, and <span class="text-rose-600 font-bold">0.25 mark</span> will be deducted for every wrong answer. Unattempted questions carry <strong>0 marks</strong>.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-slate-900 text-base mb-2 border-b border-slate-200 pb-1.5">2. Question Palette Color Legend</h3>
+                    <p class="mb-3">The Question Palette displayed on the right side of the screen will show the status of each question using one of the following symbols:</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 flex items-center justify-center text-xs font-bold palette-not-visited shrink-0">1</span>
+                            <span class="text-xs font-medium text-slate-700">You have <strong>not visited</strong> the question yet.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 flex items-center justify-center text-xs font-bold palette-not-answered shrink-0">2</span>
+                            <span class="text-xs font-medium text-slate-700">You have <strong>not answered</strong> the question.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 flex items-center justify-center text-xs font-bold palette-answered shrink-0">3</span>
+                            <span class="text-xs font-medium text-slate-700">You have <strong>answered</strong> the question.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 flex items-center justify-center text-xs font-bold palette-marked shrink-0">4</span>
+                            <span class="text-xs font-medium text-slate-700">You have <strong>NOT answered</strong>, but marked for review.</span>
+                        </div>
+                        <div class="flex items-center gap-3 sm:col-span-2">
+                            <span class="w-8 h-8 flex items-center justify-center text-xs font-bold palette-answered-marked shrink-0">5</span>
+                            <span class="text-xs font-medium text-slate-700">You have <strong>answered & marked for review</strong> (Will be considered for evaluation).</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Declaration Checkbox -->
+            <div class="mt-8 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <label class="flex items-start gap-3 cursor-pointer">
+                    <input type="checkbox" id="declaration-checkbox" class="mt-1 w-4 h-4 rounded text-blue-600 focus:ring-blue-500">
+                    <span class="text-xs sm:text-sm text-slate-700 font-medium">
+                        I have read and understood all the instructions. I agree that I will not use any unfair means during this OPSC ASO practice assessment.
+                    </span>
+                </label>
+            </div>
+        </main>
+
+        <footer class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 py-4 flex items-center justify-between">
+            <button onclick="logoutCandidate()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                <i class="fa-solid fa-arrow-left mr-1.5"></i>Cancel & Exit
+            </button>
+            <button onclick="startCBTExam()" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-600/20 transition cursor-pointer">
+                I am ready to begin <i class="fa-solid fa-play ml-1.5"></i>
+            </button>
+        </footer>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 3: AUTHENTIC CBT EXAM INTERFACE                                      -->
+    <!-- ========================================================================= -->
+    <section id="view-exam" class="hidden flex-1 flex-col min-h-screen bg-slate-100">
+        <!-- Top Exam Header Bar -->
+        <header class="bg-slate-900 text-white px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-md sticky top-0 z-30">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-sm shrink-0">
+                    ASO
+                </div>
+                <div>
+                    <h1 class="text-xs sm:text-sm md:text-base font-bold leading-tight">OPSC ASO Practice Test - Odisha Geography</h1>
+                    <p class="text-[11px] text-slate-400 hidden sm:block">General Studies • Paper-I (Geography Section)</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 sm:gap-5">
+                <!-- Live Countdown Timer -->
+                <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl">
+                    <i class="fa-regular fa-clock text-amber-400 text-sm"></i>
+                    <div class="text-right">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Time Left</div>
+                        <div id="exam-timer" class="mono-font text-sm sm:text-base font-bold text-amber-400 leading-tight">15:00</div>
+                    </div>
+                </div>
+
+                <!-- Candidate Badge -->
+                <div class="hidden md:flex items-center gap-2.5 pl-3 border-l border-slate-700">
+                    <div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold text-blue-300" id="exam-avatar">
+                        AS
+                    </div>
+                    <div class="text-xs">
+                        <div id="exam-candidate-name" class="font-bold text-white leading-tight">Candidate</div>
+                        <div id="exam-candidate-id" class="text-slate-400 font-mono text-[11px]">ID: aso01</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Split CBT Layout -->
+        <div class="flex-1 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 p-3 sm:p-4">
+            
+            <!-- Left 8 Columns: Question Display & Action Controls -->
+            <div class="lg:col-span-8 flex flex-col bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+                
+                <!-- Question Sub-Header -->
+                <div class="px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm sm:text-base font-extrabold text-slate-900">Question No. <span id="q-current-number" class="text-blue-600">1</span></span>
+                        <span class="text-xs text-slate-400">of 10</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-semibold">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            Correct: +1.00
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">
+                            Wrong: -0.25
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Question Stem & Options Area -->
+                <div class="p-4 sm:p-6 md:p-8 flex-1 overflow-y-auto">
+                    <div id="q-stem" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6">
+                        <!-- Question text injected here -->
+                    </div>
+
+                    <div id="q-options-container" class="space-y-3">
+                        <!-- 4 Option Radio Cards injected here -->
+                    </div>
+                </div>
+
+                <!-- Bottom CBT Control Buttons -->
+                <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="handleMarkForReviewAndNext()" class="px-3.5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer">
+                            <i class="fa-solid fa-bookmark mr-1.5"></i>Mark for Review & Next
+                        </button>
+                        <button type="button" onclick="handleClearResponse()" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                            <i class="fa-solid fa-eraser mr-1.5"></i>Clear Response
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" onclick="handlePreviousQuestion()" id="btn-prev-q" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                            <i class="fa-solid fa-chevron-left mr-1"></i>Prev
+                        </button>
+                        <button type="button" onclick="handleSaveAndNext()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+                            Save & Next <i class="fa-solid fa-chevron-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right 4 Columns: Question Palette & Submit Panel -->
+            <div class="lg:col-span-4 flex flex-col bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+                <!-- Candidate Mini Profile on Mobile -->
+                <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs" id="palette-avatar">
+                            AS
+                        </div>
+                        <div>
+                            <div id="palette-candidate-name" class="text-xs font-bold text-slate-900">Candidate Name</div>
+                            <div class="text-[11px] text-slate-500">Odisha Geography Mock</div>
+                        </div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-700 text-[11px] font-bold">Section A</span>
+                </div>
+
+                <!-- Live Status Counters -->
+                <div class="p-3.5 border-b border-slate-200 grid grid-cols-2 gap-2 text-[11px] bg-white">
+                    <div class="flex items-center gap-2">
+                        <span id="count-answered" class="w-6 h-6 flex items-center justify-center font-bold palette-answered shrink-0">0</span>
+                        <span class="text-slate-600 font-medium">Answered</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="count-not-answered" class="w-6 h-6 flex items-center justify-center font-bold palette-not-answered shrink-0">0</span>
+                        <span class="text-slate-600 font-medium">Not Answered</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="count-not-visited" class="w-6 h-6 flex items-center justify-center font-bold palette-not-visited shrink-0">10</span>
+                        <span class="text-slate-600 font-medium">Not Visited</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="count-marked" class="w-6 h-6 flex items-center justify-center font-bold palette-marked shrink-0">0</span>
+                        <span class="text-slate-600 font-medium">Marked Review</span>
+                    </div>
+                    <div class="flex items-center gap-2 col-span-2">
+                        <span id="count-ans-marked" class="w-6 h-6 flex items-center justify-center font-bold palette-answered-marked shrink-0">0</span>
+                        <span class="text-slate-600 font-medium">Answered & Marked (Evaluated)</span>
+                    </div>
+                </div>
+
+                <!-- Question Palette Grid (1 to 10) -->
+                <div class="p-4 flex-1 bg-blue-50/30">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Choose a Question</div>
+                    <div id="question-palette-grid" class="grid grid-cols-5 gap-2.5">
+                        <!-- 1 to 10 buttons injected here -->
+                    </div>
+                </div>
+
+                <!-- Final Submit Test Button -->
+                <div class="p-4 bg-slate-50 border-t border-slate-200">
+                    <button type="button" onclick="confirmSubmitTest()" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Submit Test</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 4: DETAILED SCORECARD & ANSWER KEY ANALYSIS                          -->
+    <!-- ========================================================================= -->
+    <section id="view-result" class="hidden flex-1 flex-col bg-slate-100">
+        <header class="bg-slate-900 text-white px-4 sm:px-6 py-4 shadow-md">
+            <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Assessment Completed</span>
+                    <h1 class="text-base sm:text-lg font-bold">OPSC ASO Practice Test — Scorecard & Answer Analysis</h1>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white border border-slate-700 transition cursor-pointer">
+                        <i class="fa-solid fa-print mr-1.5"></i>Print / Save PDF
+                    </button>
+                    <button onclick="logoutCandidate()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs font-bold text-white transition cursor-pointer">
+                        <i class="fa-solid fa-right-from-bracket mr-1.5"></i>Exit to Portal
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+            
+            <!-- Top Performance Summary Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Candidate Report</div>
+                        <h2 id="res-candidate-name" class="text-2xl font-extrabold text-slate-900 mt-0.5">Candidate Name</h2>
+                        <p class="text-xs text-slate-500 mt-1">Username: <span id="res-candidate-id" class="font-mono font-semibold text-slate-700"></span> • Time Taken: <span id="res-time-taken" class="font-semibold text-slate-700"></span></p>
+                    </div>
+                    <div class="flex items-center gap-4 bg-gradient-to-r from-blue-600 to-indigo-700 text-white px-6 py-4 rounded-2xl shadow-md">
+                        <div>
+                            <div class="text-xs uppercase tracking-wider text-blue-100 font-semibold">Net Score Obtained</div>
+                            <div class="text-3xl sm:text-4xl font-extrabold mono-font mt-0.5">
+                                <span id="res-total-score">0.00</span> <span class="text-base font-medium text-blue-200">/ 10.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Metric Boxes -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 mt-6">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
+                        <div class="text-xs font-semibold text-slate-500">Total Attempted</div>
+                        <div id="res-attempted" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+                        <div class="text-[11px] text-slate-400">out of 10</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                        <div class="text-xs font-semibold text-emerald-700">Correct Answers</div>
+                        <div id="res-correct" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
+                        <div id="res-positive-marks" class="text-[11px] text-emerald-600 font-semibold">+0.00 Marks</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-center">
+                        <div class="text-xs font-semibold text-rose-700">Wrong Answers</div>
+                        <div id="res-wrong" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
+                        <div id="res-negative-marks" class="text-[11px] text-rose-600 font-semibold">-0.00 Marks</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
+                        <div class="text-xs font-semibold text-slate-500">Unattempted</div>
+                        <div id="res-unattempted" class="text-2xl font-extrabold text-slate-700 mt-1">0</div>
+                        <div class="text-[11px] text-slate-400">0.00 Marks</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center col-span-2 sm:col-span-1">
+                        <div class="text-xs font-semibold text-amber-800">Accuracy</div>
+                        <div id="res-accuracy" class="text-2xl font-extrabold text-amber-700 mt-1">0%</div>
+                        <div class="text-[11px] text-amber-600 font-semibold">Precision Rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question-by-Question Solution & Explanation Review -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-blue-600"></i>
+                        Detailed Question-by-Question Answer Key & Explanations
+                    </h3>
+                </div>
+
+                <div id="result-review-list" class="space-y-4">
+                    <!-- 10 Review Cards injected here -->
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- JAVASCRIPT LOGIC: DATA, AUTH, CBT ENGINE, SCORING & ADMIN STORAGE         -->
+    <!-- ========================================================================= -->
+    <script>
+        /**
+         * 1. ODISHA GEOGRAPHY QUESTION BANK (10 High-Yield OPSC ASO Questions)
+         * Marking Scheme: +1.00 for Correct, -0.25 for Incorrect, 0 for Unattempted
+         */
+        const ODISHA_GEOGRAPHY_QUESTIONS = [
+            {
+                id: 1,
+                question: "Which is the highest mountain peak of Odisha?",
+                options: ["Mahendragiri", "Deomali", "Malayagiri", "Gandhamardhan"],
+                correctIndex: 1,
+                explanation: "Deomali (elevation ~1,672 meters), located in the Chandragiri-Pottangi sub-range of the Eastern Ghats in Koraput district, is the highest mountain peak in Odisha."
+            },
+            {
+                id: 2,
+                question: "Which of the following major rivers of Odisha does NOT form a delta at its mouth?",
+                options: ["Mahanadi", "Brahmani", "Rushikulya", "Baitarani"],
+                correctIndex: 2,
+                explanation: "Unlike the Mahanadi, Brahmani, and Baitarani rivers which form a combined deltaic complex, the Rushikulya River flows directly into the Bay of Bengal near Ganjam without forming a delta."
+            },
+            {
+                id: 3,
+                question: "The Baitarani River originates from which hill range in Odisha?",
+                options: ["Daringbadi Hills", "Gonasika Hills", "Lanjigarh Hills", "Meghasani Hills"],
+                correctIndex: 1,
+                explanation: "The Baitarani River originates from the Guptaganga / Gonasika Hills in the Keonjhar (Kendujhar) district of Odisha."
+            },
+            {
+                id: 4,
+                question: "How many districts of Odisha share their boundary with Chilika Lake?",
+                options: ["2", "3", "4", "5"],
+                correctIndex: 1,
+                explanation: "Chilika Lake, Asia's largest brackish water lagoon, spreads across 3 districts of Odisha: Puri, Khordha, and Ganjam."
+            },
+            {
+                id: 5,
+                question: "Which waterfall in Odisha is located inside the Simlipal National Park and is the highest in the state?",
+                options: ["Duduma", "Khandadhar", "Barehipani", "Joranda"],
+                correctIndex: 2,
+                explanation: "Barehipani Waterfall (399 meters / 1,309 ft), situated on the Budhabalanga River inside Simlipal National Park in Mayurbhanj district, is the highest waterfall in Odisha."
+            },
+            {
+                id: 6,
+                question: "Odisha shares its interstate boundary with how many Indian states?",
+                options: ["3", "4", "5", "6"],
+                correctIndex: 1,
+                explanation: "Odisha shares its land border with 4 Indian states: West Bengal (North-East), Jharkhand (North), Chhattisgarh (West), and Andhra Pradesh (South)."
+            },
+            {
+                id: 7,
+                question: "Which river is known as the 'Sorrow of Odisha' due to devastating floods in its deltaic region?",
+                options: ["Subarnarekha", "Mahanadi", "Vansadhara", "Budhabalanga"],
+                correctIndex: 1,
+                explanation: "The Mahanadi River was historically known as the 'Sorrow of Odisha' due to recurrent catastrophic floods in its coastal delta prior to the construction of the Hirakud Dam."
+            },
+            {
+                id: 8,
+                question: "Ansupa Lake, the largest freshwater lake in Odisha, is situated in which district?",
+                options: ["Khordha", "Cuttack", "Kendrapara", "Puri"],
+                correctIndex: 1,
+                explanation: "Ansupa Lake, a horseshoe-shaped freshwater oxbow lake on the left bank of the Mahanadi River, is located in the Banki sub-division of Cuttack district."
+            },
+            {
+                id: 9,
+                question: "Which hill station in Kandhamal district is popularly known as the 'Kashmir of Odisha'?",
+                options: ["Taptapani", "Daringbadi", "Chandragiri", "Mahendragiri"],
+                correctIndex: 1,
+                explanation: "Daringbadi, situated at an elevation of ~915 meters in Kandhamal district, is famous for its pine forests, coffee gardens, and winter frost, earning the title 'Kashmir of Odisha'."
+            },
+            {
+                id: 10,
+                question: "Which district of Odisha has the largest geographical area?",
+                options: ["Sundargarh", "Koraput", "Mayurbhanj", "Kandhamal"],
+                correctIndex: 2,
+                explanation: "Mayurbhanj is the largest district of Odisha by geographical area (10,418 sq. km), followed by Sundargarh and Koraput."
+            }
+        ];
+
+        /**
+         * 2. STORAGE KEYS & DEFAULT CREDENTIALS
+         */
+        const STORAGE_KEYS = {
+            STUDENTS: 'opsc_aso_cbt_students_v1',
+            ATTEMPTS: 'opsc_aso_cbt_attempts_v1',
+            SETTINGS: 'opsc_aso_cbt_settings_v1'
+        };
+
+        const MASTER_ADMIN_PASSWORD = 'admin123';
+        const EXAM_DURATION_SECONDS = 15 * 60; // 15 Minutes
+
+        const DEFAULT_STUDENTS = [
+            { username: 'aso01', password: 'pass123', fullName: 'Demo Aspirant 01', allowMultiple: true, createdAt: 'Pre-configured' },
+            { username: 'aso02', password: 'odisha2026', fullName: 'Demo Aspirant 02', allowMultiple: true, createdAt: 'Pre-configured' }
+        ];
+
+        const DEFAULT_SETTINGS = {
+            feeBadge: 'Nominal Fee: ₹29/-',
+            paymentNote: 'This is an exclusive paid practice test. Pay the nominal fee via UPI ID opscaso@upi and share the payment screenshot on WhatsApp (+91-9876543210) to receive your personal Username & Password.'
+        };
+
+        /**
+         * 3. APPLICATION STATE
+         */
+        let currentUser = null;
+        let isAdminUnlocked = false;
+        let currentQuestionIndex = 0;
+        let timerInterval = null;
+        let secondsRemaining = EXAM_DURATION_SECONDS;
+        let examStartTime = null;
+
+        // Per-question state: status ('not_visited' | 'not_answered' | 'answered' | 'marked' | 'answered_marked'), selectedOption (null | 0..3)
+        let questionStates = [];
+
+        /**
+         * 4. INITIALIZATION & STORAGE HELPERS
+         */
+        function initApp() {
+            try {
+                if (!localStorage.getItem(STORAGE_KEYS.STUDENTS)) {
+                    localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(DEFAULT_STUDENTS));
+                }
+                if (!localStorage.getItem(STORAGE_KEYS.ATTEMPTS)) {
+                    localStorage.setItem(STORAGE_KEYS.ATTEMPTS, JSON.stringify([]));
+                }
+                if (!localStorage.getItem(STORAGE_KEYS.SETTINGS)) {
+                    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(DEFAULT_SETTINGS));
+                }
+            } catch (e) {
+                console.warn('LocalStorage restricted, using in-memory fallback.');
+            }
+            applyPaymentSettingsToUI();
+        }
+
+        function getStudents() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEYS.STUDENTS)) || DEFAULT_STUDENTS;
+            } catch (e) {
+                return DEFAULT_STUDENTS;
+            }
+        }
+
+        function saveStudents(list) {
+            try {
+                localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(list));
+            } catch (e) {}
+        }
+
+        function getAttempts() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEYS.ATTEMPTS)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveAttempts(list) {
+            try {
+                localStorage.setItem(STORAGE_KEYS.ATTEMPTS, JSON.stringify(list));
+            } catch (e) {}
+        }
+
+        function getSettings() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS)) || DEFAULT_SETTINGS;
+            } catch (e) {
+                return DEFAULT_SETTINGS;
+            }
+        }
+
+        function applyPaymentSettingsToUI() {
+            const settings = getSettings();
+            document.getElementById('display-test-fee').textContent = settings.feeBadge;
+            document.getElementById('display-payment-note').textContent = settings.paymentNote;
+            document.getElementById('admin-fee-input').value = settings.feeBadge;
+            document.getElementById('admin-payment-input').value = settings.paymentNote;
+        }
+
+        /**
+         * 5. UI NAVIGATION, TOASTS & CUSTOM MODALS
+         */
+        function showView(viewId) {
+            ['view-login', 'view-instructions', 'view-exam', 'view-result'].forEach(id => {
+                const el = document.getElementById(id);
+                if (id === viewId) {
+                    el.classList.remove('hidden');
+                    el.classList.add('flex');
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchAuthTab(tab) {
+            const candPanel = document.getElementById('panel-candidate-login');
+            const adminPanel = document.getElementById('panel-admin-portal');
+            const btnCand = document.getElementById('nav-tab-candidate');
+            const btnAdmin = document.getElementById('nav-tab-admin');
+
+            if (tab === 'candidate') {
+                candPanel.classList.remove('hidden');
+                adminPanel.classList.add('hidden');
+                btnCand.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm transition cursor-pointer';
+                btnAdmin.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700 transition cursor-pointer';
+            } else {
+                candPanel.classList.add('hidden');
+                adminPanel.classList.remove('hidden');
+                btnAdmin.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 shadow-sm transition cursor-pointer';
+                btnCand.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700 transition cursor-pointer';
+                if (isAdminUnlocked) {
+                    renderAdminTables();
+                }
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white border-emerald-700',
+                error: 'bg-rose-600 text-white border-rose-700',
+                warning: 'bg-amber-500 text-slate-950 border-amber-600',
+                info: 'bg-slate-900 text-white border-slate-700'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-xmark',
+                warning: 'fa-triangle-exclamation',
+                info: 'fa-circle-info'
+            };
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function openCustomModal({ title, message, extraHtml = '', confirmText = 'Confirm', cancelText = 'Cancel', showCancel = true, isDanger = false, onConfirm }) {
+            const modal = document.getElementById('custom-modal');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            document.getElementById('modal-extra-content').innerHTML = extraHtml;
+
+            const confirmBtn = document.getElementById('modal-confirm-btn');
+            const cancelBtn = document.getElementById('modal-cancel-btn');
+            const iconBox = document.getElementById('modal-icon');
+
+            confirmBtn.textContent = confirmText;
+            cancelBtn.textContent = cancelText;
+            cancelBtn.style.display = showCancel ? 'inline-flex' : 'none';
+
+            if (isDanger) {
+                confirmBtn.className = 'px-5 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 shadow-sm transition cursor-pointer';
+                iconBox.className = 'w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0';
+                iconBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-lg"></i>';
+            } else {
+                confirmBtn.className = 'px-5 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 shadow-sm transition cursor-pointer';
+                iconBox.className = 'w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0';
+                iconBox.innerHTML = '<i class="fa-solid fa-circle-info text-lg"></i>';
+            }
+
+            cancelBtn.onclick = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+            confirmBtn.onclick = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                if (typeof onConfirm === 'function') onConfirm();
+            };
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function togglePasswordVisibility(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        /**
+         * 6. CANDIDATE AUTHENTICATION
+         */
+        function handleCandidateLogin(event) {
+            event.preventDefault();
+            const usernameInput = document.getElementById('login-username').value.trim();
+            const passwordInput = document.getElementById('login-password').value.trim();
+            const errorBox = document.getElementById('login-error-box');
+            const errorText = document.getElementById('login-error-text');
+
+            const students = getStudents();
+            const matched = students.find(s => s.username.toLowerCase() === usernameInput.toLowerCase() && s.password === passwordInput);
+
+            if (!matched) {
+                errorText.textContent = 'Invalid Username or Password. Please contact the administrator after payment.';
+                errorBox.classList.remove('hidden');
+                showToast('Authentication failed. Check credentials.', 'error');
+                return;
+            }
+
+            // Check if single-attempt credential was already used
+            if (!matched.allowMultiple) {
+                const attempts = getAttempts();
+                const alreadyAttempted = attempts.some(a => a.username.toLowerCase() === matched.username.toLowerCase());
+                if (alreadyAttempted) {
+                    errorText.textContent = 'This single-attempt credential has already been used to submit the test.';
+                    errorBox.classList.remove('hidden');
+                    showToast('Credential already used.', 'warning');
+                    return;
+                }
+            }
+
+            errorBox.classList.add('hidden');
+            currentUser = matched;
+
+            // Populate Instructions Screen
+            document.getElementById('instr-candidate-name').textContent = `${matched.fullName} (${matched.username})`;
+            document.getElementById('declaration-checkbox').checked = false;
+            showView('view-instructions');
+            showToast(`Welcome, ${matched.fullName}!`, 'success');
+        }
+
+        function logoutCandidate() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            currentUser = null;
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+            showView('view-login');
+        }
+
+        /**
+         * 7. ADMIN CREDENTIAL & PAYMENT MANAGEMENT
+         */
+        function handleAdminUnlock(event) {
+            event.preventDefault();
+            const entered = document.getElementById('admin-master-input').value;
+            if (entered === MASTER_ADMIN_PASSWORD) {
+                isAdminUnlocked = true;
+                document.getElementById('admin-master-input').value = '';
+                document.getElementById('admin-auth-gate').classList.add('hidden');
+                document.getElementById('admin-dashboard-content').classList.remove('hidden');
+                renderAdminTables();
+                showToast('Admin Dashboard Unlocked', 'success');
+            } else {
+                showToast('Incorrect Master Password!', 'error');
+            }
+        }
+
+        function lockAdminPanel() {
+            isAdminUnlocked = false;
+            document.getElementById('admin-auth-gate').classList.remove('hidden');
+            document.getElementById('admin-dashboard-content').classList.add('hidden');
+            showToast('Admin Panel Locked', 'info');
+        }
+
+        function autoGenerateCredentials() {
+            const randomNum = Math.floor(100 + Math.random() * 900);
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let pass = 'ASO';
+            for (let i = 0; i < 4; i++) {
+                pass += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('new-student-user').value = `aso${randomNum}`;
+            document.getElementById('new-student-pass').value = pass;
+        }
+
+        function handleAddStudent(event) {
+            event.preventDefault();
+            const fullName = document.getElementById('new-student-name').value.trim();
+            const username = document.getElementById('new-student-user').value.trim();
+            const password = document.getElementById('new-student-pass').value.trim();
+            const allowMultiple = document.getElementById('new-student-single-attempt').checked;
+
+            if (!fullName || !username || !password) return;
+
+            const students = getStudents();
+            if (students.some(s => s.username.toLowerCase() === username.toLowerCase())) {
+                showToast(`Username "${username}" already exists!`, 'error');
+                return;
+            }
+
+            const newEntry = {
+                username,
+                password,
+                fullName,
+                allowMultiple,
+                createdAt: new Date().toLocaleDateString('en-IN')
+            };
+
+            students.unshift(newEntry);
+            saveStudents(students);
+
+            document.getElementById('new-student-name').value = '';
+            document.getElementById('new-student-user').value = '';
+            document.getElementById('new-student-pass').value = '';
+            document.getElementById('new-student-single-attempt').checked = false;
+
+            renderAdminTables();
+            showToast(`Credentials created for ${fullName}!`, 'success');
+        }
+
+        function deleteStudent(username) {
+            openCustomModal({
+                title: 'Revoke Student Access?',
+                message: `Are you sure you want to delete login credentials for "${username}"? They will no longer be able to log in.`,
+                confirmText: 'Delete Credential',
+                isDanger: true,
+                onConfirm: () => {
+                    const updated = getStudents().filter(s => s.username !== username);
+                    saveStudents(updated);
+                    renderAdminTables();
+                    showToast(`Deleted credential: ${username}`, 'info');
+                }
+            });
+        }
+
+        function copyCredentialText(username, password, fullName) {
+            const shareText = `OPSC ASO Practice Test (Odisha Geography)\nCandidate: ${fullName}\nUsername: ${username}\nPassword: ${password}\nAll the best for your exam!`;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = shareText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Copied login details for ${username} to clipboard!`, 'success');
+        }
+
+        function savePaymentSettings() {
+            const feeBadge = document.getElementById('admin-fee-input').value.trim() || DEFAULT_SETTINGS.feeBadge;
+            const paymentNote = document.getElementById('admin-payment-input').value.trim() || DEFAULT_SETTINGS.paymentNote;
+            try {
+                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify({ feeBadge, paymentNote }));
+            } catch (e) {}
+            applyPaymentSettingsToUI();
+            showToast('Payment notice updated on Login Portal!', 'success');
+        }
+
+        function clearAttemptHistory() {
+            openCustomModal({
+                title: 'Clear Attempt Logs?',
+                message: 'This will remove all stored student score records from this browser. Student login credentials will remain intact.',
+                confirmText: 'Clear Records',
+                isDanger: true,
+                onConfirm: () => {
+                    saveAttempts([]);
+                    renderAdminTables();
+                    showToast('Attempt history cleared.', 'info');
+                }
+            });
+        }
+
+        function renderAdminTables() {
+            const students = getStudents();
+            const attempts = getAttempts();
+
+            document.getElementById('student-count-badge').textContent = students.length;
+            document.getElementById('attempts-count-badge').textContent = attempts.length;
+
+            const stuTbody = document.getElementById('admin-students-tbody');
+            if (students.length === 0) {
+                stuTbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-400">No student credentials created yet.</td></tr>`;
+            } else {
+                stuTbody.innerHTML = students.map(stu => {
+                    const hasTaken = attempts.some(a => a.username.toLowerCase() === stu.username.toLowerCase());
+                    const statusBadge = hasTaken
+                        ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Attempted</span>`
+                        : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">Active</span>`;
+
+                    return `
+                        <tr class="hover:bg-slate-50/80 transition">
+                            <td class="py-3 px-4">
+                                <div class="font-semibold text-slate-900 text-xs sm:text-sm">${escapeHtml(stu.fullName)}</div>
+                                <div class="text-[11px] text-slate-400">${stu.allowMultiple ? 'Multi-attempt' : 'Single-attempt'}</div>
+                            </td>
+                            <td class="py-3 px-4 font-mono text-xs font-bold text-blue-700">${escapeHtml(stu.username)}</td>
+                            <td class="py-3 px-4 font-mono text-xs text-slate-700">${escapeHtml(stu.password)}</td>
+                            <td class="py-3 px-4">${statusBadge}</td>
+                            <td class="py-3 px-4 text-right whitespace-nowrap">
+                                <button onclick="copyCredentialText('${escapeAttr(stu.username)}', '${escapeAttr(stu.password)}', '${escapeAttr(stu.fullName)}')" title="Copy to share" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold mr-1 transition cursor-pointer">
+                                    <i class="fa-regular fa-copy"></i> Copy
+                                </button>
+                                <button onclick="deleteStudent('${escapeAttr(stu.username)}')" title="Delete" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold transition cursor-pointer">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            const attTbody = document.getElementById('admin-attempts-tbody');
+            if (attempts.length === 0) {
+                attTbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-xs text-slate-400">No candidate has submitted the test yet.</td></tr>`;
+            } else {
+                attTbody.innerHTML = attempts.map(att => `
+                    <tr class="hover:bg-slate-50/80">
+                        <td class="py-3 px-4">
+                            <div class="font-semibold text-slate-900 text-xs sm:text-sm">${escapeHtml(att.fullName)}</div>
+                            <div class="text-[11px] font-mono text-slate-400">@${escapeHtml(att.username)}</div>
+                        </td>
+                        <td class="py-3 px-4 font-mono font-bold text-sm text-blue-700">${att.score.toFixed(2)} / 10</td>
+                        <td class="py-3 px-4 text-xs">
+                            <span class="text-emerald-700 font-semibold">${att.correct}C</span> / <span class="text-rose-600 font-semibold">${att.wrong}W</span>
+                        </td>
+                        <td class="py-3 px-4 text-xs text-slate-500">${escapeHtml(att.submittedAt)}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        /**
+         * 8. CBT EXAM ENGINE
+         */
+        function startCBTExam() {
+            const agreed = document.getElementById('declaration-checkbox').checked;
+            if (!agreed) {
+                showToast('Please tick the declaration checkbox before starting.', 'warning');
+                return;
+            }
+
+            // Initialize fresh state for all 10 questions
+            questionStates = ODISHA_GEOGRAPHY_QUESTIONS.map((_, idx) => ({
+                status: idx === 0 ? 'not_answered' : 'not_visited',
+                selectedOption: null
+            }));
+
+            currentQuestionIndex = 0;
+            secondsRemaining = EXAM_DURATION_SECONDS;
+            examStartTime = Date.now();
+
+            // Set Candidate Info in Header
+            const initials = currentUser.fullName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'AS';
+            document.getElementById('exam-avatar').textContent = initials;
+            document.getElementById('palette-avatar').textContent = initials;
+            document.getElementById('exam-candidate-name').textContent = currentUser.fullName;
+            document.getElementById('palette-candidate-name').textContent = currentUser.fullName;
+            document.getElementById('exam-candidate-id').textContent = `ID: ${currentUser.username}`;
+
+            showView('view-exam');
+            renderQuestion(0);
+            renderPalette();
+            startTimer();
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+
+            timerInterval = setInterval(() => {
+                secondsRemaining--;
+                updateTimerDisplay();
+
+                if (secondsRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    showToast('Time is up! Auto-submitting your test...', 'warning');
+                    finalizeAndScoreExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(Math.max(0, secondsRemaining) / 60);
+            const secs = Math.max(0, secondsRemaining) % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const timerEl = document.getElementById('exam-timer');
+            timerEl.textContent = formatted;
+
+            if (secondsRemaining <= 120) {
+                timerEl.classList.remove('text-amber-400');
+                timerEl.classList.add('text-rose-400', 'animate-pulse');
+            } else {
+                timerEl.classList.add('text-amber-400');
+                timerEl.classList.remove('text-rose-400', 'animate-pulse');
+            }
+        }
+
+        function renderQuestion(index) {
+            currentQuestionIndex = index;
+            const qData = ODISHA_GEOGRAPHY_QUESTIONS[index];
+            const qState = questionStates[index];
+
+            // Mark visited if previously not_visited
+            if (qState.status === 'not_visited') {
+                qState.status = 'not_answered';
+            }
+
+            document.getElementById('q-current-number').textContent = index + 1;
+            document.getElementById('q-stem').textContent = qData.question;
+
+            const optionLabels = ['A', 'B', 'C', 'D'];
+            const optionsContainer = document.getElementById('q-options-container');
+
+            optionsContainer.innerHTML = qData.options.map((optText, optIdx) => {
+                const isSelected = qState.selectedOption === optIdx;
+                const cardClass = isSelected
+                    ? 'border-blue-600 bg-blue-50/70 ring-2 ring-blue-500/20'
+                    : 'border-slate-200 hover:border-blue-300 hover:bg-slate-50';
+                const badgeClass = isSelected
+                    ? 'bg-blue-600 text-white border-blue-600'
+                    : 'bg-slate-100 text-slate-600 border-slate-300';
+
+                return `
+                    <label onclick="selectOption(${optIdx})" class="flex items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border ${cardClass} transition cursor-pointer select-none">
+                        <input type="radio" name="cbt_option" value="${optIdx}" ${isSelected ? 'checked' : ''} class="w-4 h-4 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                        <span class="w-7 h-7 rounded-lg border ${badgeClass} flex items-center justify-center text-xs font-bold shrink-0">
+                            ${optionLabels[optIdx]}
+                        </span>
+                        <span class="text-sm sm:text-base font-medium text-slate-800">${escapeHtml(optText)}</span>
+                    </label>
+                `;
+            }).join('');
+
+            // Disable Prev button on Q1
+            const prevBtn = document.getElementById('btn-prev-q');
+            if (index === 0) {
+                prevBtn.classList.add('opacity-50', 'pointer-events-none');
+            } else {
+                prevBtn.classList.remove('opacity-50', 'pointer-events-none');
+            }
+
+            renderPalette();
+        }
+
+        function selectOption(optIdx) {
+            questionStates[currentQuestionIndex].selectedOption = optIdx;
+            renderQuestion(currentQuestionIndex);
+        }
+
+        function handleSaveAndNext() {
+            const qState = questionStates[currentQuestionIndex];
+            if (qState.selectedOption !== null) {
+                qState.status = 'answered';
+            } else {
+                qState.status = 'not_answered';
+            }
+
+            if (currentQuestionIndex < ODISHA_GEOGRAPHY_QUESTIONS.length - 1) {
+                renderQuestion(currentQuestionIndex + 1);
+            } else {
+                renderPalette();
+                showToast('Response saved! You are on the last question.', 'info');
+            }
+        }
+
+        function handleMarkForReviewAndNext() {
+            const qState = questionStates[currentQuestionIndex];
+            if (qState.selectedOption !== null) {
+                qState.status = 'answered_marked';
+            } else {
+                qState.status = 'marked';
+            }
+
+            if (currentQuestionIndex < ODISHA_GEOGRAPHY_QUESTIONS.length - 1) {
+                renderQuestion(currentQuestionIndex + 1);
+            } else {
+                renderPalette();
+                showToast('Marked for review! You are on the last question.', 'info');
+            }
+        }
+
+        function handleClearResponse() {
+            const qState = questionStates[currentQuestionIndex];
+            qState.selectedOption = null;
+            qState.status = 'not_answered';
+            renderQuestion(currentQuestionIndex);
+        }
+
+        function handlePreviousQuestion() {
+            if (currentQuestionIndex > 0) {
+                // Preserve current selection status before moving back
+                const qState = questionStates[currentQuestionIndex];
+                if (qState.selectedOption !== null && qState.status === 'not_answered') {
+                    qState.status = 'answered';
+                }
+                renderQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        function jumpToQuestion(targetIndex) {
+            // If user selected a radio button without clicking Save & Next, keep their selection synced
+            const qState = questionStates[currentQuestionIndex];
+            if (qState.selectedOption !== null && qState.status === 'not_answered') {
+                qState.status = 'answered';
+            }
+            renderQuestion(targetIndex);
+        }
+
+        function renderPalette() {
+            const grid = document.getElementById('question-palette-grid');
+            let counts = {
+                answered: 0,
+                not_answered: 0,
+                not_visited: 0,
+                marked: 0,
+                answered_marked: 0
+            };
+
+            grid.innerHTML = questionStates.map((st, idx) => {
+                counts[st.status]++;
+                const statusClassMap = {
+                    not_visited: 'palette-not-visited',
+                    not_answered: 'palette-not-answered',
+                    answered: 'palette-answered',
+                    marked: 'palette-marked',
+                    answered_marked: 'palette-answered-marked'
+                };
+                const activeRing = idx === currentQuestionIndex ? 'palette-active' : '';
+                return `
+                    <button type="button" onclick="jumpToQuestion(${idx})"
+                        class="h-10 w-full flex items-center justify-center text-xs sm:text-sm font-bold transition cursor-pointer ${statusClassMap[st.status]} ${activeRing}">
+                        ${idx + 1}
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('count-answered').textContent = counts.answered;
+            document.getElementById('count-not-answered').textContent = counts.not_answered;
+            document.getElementById('count-not-visited').textContent = counts.not_visited;
+            document.getElementById('count-marked').textContent = counts.marked;
+            document.getElementById('count-ans-marked').textContent = counts.answered_marked;
+        }
+
+        /**
+         * 9. EXAM SUBMISSION & SCORING (+1.00 / -0.25)
+         */
+        function confirmSubmitTest() {
+            // Sync current question if selected
+            const curState = questionStates[currentQuestionIndex];
+            if (curState.selectedOption !== null && curState.status === 'not_answered') {
+                curState.status = 'answered';
+            }
+            renderPalette();
+
+            const answeredCount = questionStates.filter(s => s.selectedOption !== null).length;
+            const unattemptedCount = ODISHA_GEOGRAPHY_QUESTIONS.length - answeredCount;
+
+            openCustomModal({
+                title: 'Submit OPSC ASO Practice Test?',
+                message: 'Are you sure you want to submit your test now? You will not be able to modify your answers after submission.',
+                extraHtml: `
+                    <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+                        <div>
+                            <div class="text-slate-500">Total Qs</div>
+                            <div class="font-bold text-slate-900 text-sm">10</div>
+                        </div>
+                        <div>
+                            <div class="text-emerald-600">Attempted</div>
+                            <div class="font-bold text-emerald-700 text-sm">${answeredCount}</div>
+                        </div>
+                        <div>
+                            <div class="text-rose-600">Unattempted</div>
+                            <div class="font-bold text-rose-700 text-sm">${unattemptedCount}</div>
+                        </div>
+                    </div>
+                `,
+                confirmText: 'Yes, Submit Test',
+                cancelText: 'Resume Exam',
+                onConfirm: () => {
+                    if (timerInterval) {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                    }
+                    finalizeAndScoreExam();
+                }
+            });
+        }
+
+        function finalizeAndScoreExam() {
+            let correct = 0;
+            let wrong = 0;
+            let unattempted = 0;
+
+            const optionLabels = ['A', 'B', 'C', 'D'];
+            const reviewHtmlList = [];
+
+            ODISHA_GEOGRAPHY_QUESTIONS.forEach((q, idx) => {
+                const userOpt = questionStates[idx].selectedOption;
+                let statusBadge = '';
+                let marksText = '0.00';
+                let borderAccent = 'border-slate-200';
+
+                if (userOpt === null) {
+                    unattempted++;
+                    statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold">Unattempted (0.00)</span>`;
+                } else if (userOpt === q.correctIndex) {
+                    correct++;
+                    marksText = '+1.00';
+                    borderAccent = 'border-emerald-300';
+                    statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold"><i class="fa-solid fa-check mr-1"></i>Correct (+1.00)</span>`;
+                } else {
+                    wrong++;
+                    marksText = '-0.25';
+                    borderAccent = 'border-rose-300';
+                    statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold"><i class="fa-solid fa-xmark mr-1"></i>Incorrect (-0.25)</span>`;
+                }
+
+                const optionsReviewHtml = q.options.map((opt, oIdx) => {
+                    const isCorrectOpt = oIdx === q.correctIndex;
+                    const isUserOpt = oIdx === userOpt;
+
+                    let rowStyle = 'bg-slate-50 border-slate-200 text-slate-700';
+                    let tag = '';
+
+                    if (isCorrectOpt) {
+                        rowStyle = 'bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold';
+                        tag = `<span class="ml-auto text-xs font-bold text-emerald-700"><i class="fa-solid fa-circle-check mr-1"></i>Correct Answer</span>`;
+                    } else if (isUserOpt && !isCorrectOpt) {
+                        rowStyle = 'bg-rose-50 border-rose-400 text-rose-950 font-semibold';
+                        tag = `<span class="ml-auto text-xs font-bold text-rose-700"><i class="fa-solid fa-circle-xmark mr-1"></i>Your Answer</span>`;
+                    }
+
+                    return `
+                        <div class="flex flex-wrap items-center gap-2.5 px-3.5 py-2.5 rounded-xl border ${rowStyle} text-xs sm:text-sm">
+                            <span class="font-bold">${optionLabels[oIdx]}.</span>
+                            <span>${escapeHtml(opt)}</span>
+                            ${tag}
+                        </div>
+                    `;
+                }).join('');
+
+                reviewHtmlList.push(`
+                    <div class="bg-white rounded-2xl border ${borderAccent} p-5 sm:p-6 shadow-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">Question ${idx + 1}</span>
+                            ${statusBadge}
+                        </div>
+                        <h4 class="text-base font-bold text-slate-900 mb-4">${escapeHtml(q.question)}</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+                            ${optionsReviewHtml}
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100 text-xs sm:text-sm text-slate-700">
+                            <strong class="text-blue-800"><i class="fa-solid fa-lightbulb mr-1 text-amber-500"></i>Explanation:</strong> ${escapeHtml(q.explanation)}
+                        </div>
+                    </div>
+                `);
+            });
+
+            const positiveMarks = correct * 1.0;
+            const negativeMarks = wrong * 0.25;
+            const netScore = positiveMarks - negativeMarks;
+            const attempted = correct + wrong;
+            const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+            // Calculate Time Taken
+            const elapsedSeconds = Math.min(EXAM_DURATION_SECONDS, Math.max(1, EXAM_DURATION_SECONDS - secondsRemaining));
+            const tMins = Math.floor(elapsedSeconds / 60);
+            const tSecs = elapsedSeconds % 60;
+            const timeTakenStr = `${tMins}m ${tSecs}s`;
+
+            // Populate Scorecard UI
+            document.getElementById('res-candidate-name').textContent = currentUser.fullName;
+            document.getElementById('res-candidate-id').textContent = currentUser.username;
+            document.getElementById('res-time-taken').textContent = timeTakenStr;
+            document.getElementById('res-total-score').textContent = netScore.toFixed(2);
+            document.getElementById('res-attempted').textContent = attempted;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-positive-marks').textContent = `+${positiveMarks.toFixed(2)} Marks`;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-negative-marks').textContent = `-${negativeMarks.toFixed(2)} Marks`;
+            document.getElementById('res-unattempted').textContent = unattempted;
+            document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('result-review-list').innerHTML = reviewHtmlList.join('');
+
+            // Save Attempt Record for Admin Panel
+            const attempts = getAttempts();
+            attempts.unshift({
+                username: currentUser.username,
+                fullName: currentUser.fullName,
+                score: netScore,
+                correct,
+                wrong,
+                unattempted,
+                submittedAt: new Date().toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })
+            });
+            saveAttempts(attempts);
+
+            showView('view-result');
+        }
+
+        /**
+         * 10. SECURITY ESCAPE HELPERS
+         */
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeAttr(str) {
+            return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        }
+
+        // Boot Application
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
